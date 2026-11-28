@@ -1,0 +1,33 @@
+Dashboard — Mr-Aurevo-X (v0.6.0)
+================================
+
+Windows 10 ou 11, 64 bits. Extrais ce zip, installe les prérequis, lance Dashboard.exe.
+Accepte l'invite admin (UAC).
+
+Prérequis (PowerShell)
+----------------------
+
+WebView2 (souvent déjà là sur Windows 11) :
+
+    winget install -e --id Microsoft.EdgeWebView2Runtime
+
+PawnIO (températures, ventilateurs, tensions) :
+
+    winget install -e --id namazso.PawnIO
+
+Npcap (débits de l'onglet Connexions). Pas dans winget.
+Télécharge, lance, coche « WinPcap API-compatible Mode » :
+
+    curl.exe -L -o "$env:TEMP\npcap-1.90.exe" https://npcap.com/dist/npcap-1.90.exe
+    Start-Process "$env:TEMP\npcap-1.90.exe"
+
+Sans PawnIO : « capteurs indisponibles » (ventilateurs / T° CPU carte mère).
+Sans Npcap : liste des connexions OK, débits vides.
+Sans UAC : pas de T° SATA, pas de SMART, pas de ventilateurs carte mère.
+Pilote NVIDIA : jauges NVML seulement (autres GPU = compteurs Windows).
+
+Inutile : K-9, HWiNFO, Afterburner.
+
+Aide en ligne : https://github.com/Mr-Aurevo-X/Dashboard-Releases
+
+This product includes GeoLite2 data created by MaxMind.

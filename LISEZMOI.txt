@@ -1,4 +1,4 @@
-Dashboard — Mr-Aurevo-X (v0.6.0)
+Dashboard — Mr-Aurevo-X (v0.7.0)
 ================================
 
 Windows 10 ou 11, 64 bits. Extrais ce zip, installe les prérequis, lance Dashboard.exe.
@@ -23,8 +23,8 @@ Télécharge, lance, coche « WinPcap API-compatible Mode » :
 
 Sans PawnIO : « capteurs indisponibles » (ventilateurs / T° CPU carte mère).
 Sans Npcap : liste des connexions OK, débits vides.
-Sans UAC : pas de T° SATA, pas de SMART, pas de ventilateurs carte mère.
-Pilote NVIDIA : jauges NVML seulement (autres GPU = compteurs Windows).
+Sans UAC : pas de T° SATA, pas de SMART, pas de ventilateurs carte mère. Pour démarrer sans invite : Dashboard.exe --standard (badge STANDARD).
+NVIDIA : jauges NVML. AMD / Intel : LibreHardwareMonitor (PawnIO). Compteur absent = grisé. Plusieurs GPU : sélecteur sous le titre.
 
 Inutile : K-9, HWiNFO, Afterburner.
 

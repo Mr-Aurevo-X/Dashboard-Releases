@@ -40,9 +40,9 @@ Start-Process "$env:TEMP\npcap-1.90.exe"
 Sans Npcap : la liste des connexions s’affiche, les débits restent vides.  
 L’installeur Npcap **n’est pas** dans le zip (licence).
 
-**Admin (UAC)** — sans élévation : pas de température SATA, pas de santé SMART, pas de ventilateurs carte mère.
+**Admin (UAC)** — sans élévation : pas de température SATA, pas de santé SMART, pas de ventilateurs carte mère. Pour démarrer sans invite : `Dashboard.exe --standard` (badge STANDARD).
 
-**Pilote NVIDIA** — seulement pour les jauges NVML. Autres marques : compteurs Windows.
+**GPU** — NVIDIA via NVML (`nvml.dll` du pilote), complété par LibreHardwareMonitor. AMD et Intel via LibreHardwareMonitor (PawnIO). Un compteur absent est grisé. Plusieurs GPU : sélecteur sous le titre.
 
 Inutile d’installer K-9, HWiNFO ou Afterburner.
 
@@ -78,9 +78,9 @@ Start-Process "$env:TEMP\npcap-1.90.exe"
 Without Npcap: connection list works, rates stay empty.  
 The Npcap installer is **not** bundled (license).
 
-**Admin (UAC)** — without elevation: no SATA disk temps, no SMART health, no motherboard fans.
+**Admin (UAC)** — without elevation: no SATA disk temps, no SMART health, no motherboard fans. To skip the prompt: `Dashboard.exe --standard` (STANDARD badge).
 
-**NVIDIA driver** — NVML gauges only. Other GPUs use Windows counters.
+**GPU** — NVIDIA via NVML (driver `nvml.dll`), complemented by LibreHardwareMonitor. AMD and Intel via LibreHardwareMonitor (PawnIO). Missing counters are greyed out. Several GPUs: selector under the title.
 
 K-9, HWiNFO, and Afterburner are not required.
 

@@ -1,114 +1,76 @@
 # Dashboard — Mr-Aurevo-X
 
-Tableau de bord système (CPU, GPU, RAM, ventilateurs, stockage, réseau, connexions), thème Void Glow.  
-System dashboard (CPU, GPU, RAM, fans, storage, network, connections), Void Glow theme.
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
-**Windows 10 / 11 · 64 bits** · PolyForm Noncommercial 1.0.0 · binaire **non signé** (SmartScreen possible).
+System dashboard for Windows: CPU, GPU, RAM, fans, storage, battery, network and connections, Void Glow theme. 100 % local, no telemetry, no account.
 
-Release : [Latest](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) → `Dashboard-Setup-<version>.exe` (installeur / installer, recommandé) ou / or `Dashboard.zip` (portable)  
-Sources : dépôt privé (développement uniquement).
+**Windows 10 / 11 · 64-bit** · **unsigned** binaries (Windows SmartScreen may warn: "More info" → "Run anyway").
 
----
-
-## FR — Installation
-
-**Recommandé : l’installeur** (à partir de v0.8.4)
-
-1. Télécharge `Dashboard-Setup-<version>.exe` depuis [Releases](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) et lance-le (**UAC**).
-2. Il installe dans `Program Files`, crée le raccourci du menu Démarrer et un désinstalleur (Paramètres → Applications).
-3. Prérequis gérés : **WebView2** installé s’il manque · **PawnIO** proposé via winget (case cochée) · **Npcap** seulement détecté (licence : lien vers npcap.com).
-4. Mise à jour : relance le nouveau setup (Dashboard ouvert est fermé automatiquement).
-
-**Portable (zip)**
-
-1. Télécharge `Dashboard.zip` depuis [Releases](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest).
-2. Extrais le dossier, installe les prérequis ci-dessous (PowerShell).
-3. Lance `Dashboard.exe` et **accepte l’UAC**.
-
-### Prérequis obligatoires / recommandés
-
-**WebView2** (souvent déjà présent sur Windows 11) — sans lui, pas de fenêtre :
-
-```powershell
-winget install -e --id Microsoft.EdgeWebView2Runtime
-```
-
-**PawnIO** — températures CPU / carte mère, ventilateurs, tensions. Sans lui : « capteurs indisponibles » :
-
-```powershell
-winget install -e --id namazso.PawnIO
-```
-
-**Npcap** (pas dans winget) — débits de l’onglet Connexions. Télécharge, lance, coche **WinPcap API-compatible Mode** :
-
-```powershell
-curl.exe -L -o "$env:TEMP\npcap-1.90.exe" https://npcap.com/dist/npcap-1.90.exe
-Start-Process "$env:TEMP\npcap-1.90.exe"
-```
-
-Sans Npcap : la liste des connexions s’affiche, les débits restent vides.  
-L’installeur Npcap **n’est pas** dans le zip (licence).
-
-**Admin (UAC)** — sans élévation : pas de température SATA, pas de santé SMART, pas de ventilateurs carte mère. Pour démarrer sans invite : `Dashboard.exe --standard` (badge STANDARD).
-
-**GPU** — NVIDIA via NVML (`nvml.dll` du pilote), complété par LibreHardwareMonitor. AMD et Intel via LibreHardwareMonitor (PawnIO). Un compteur absent est grisé. Plusieurs GPU : sélecteur sous le titre.
-
-Inutile d’installer K-9, HWiNFO ou Afterburner.
+Download: [Latest release](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) → `Dashboard-Setup-<version>.exe` (installer, recommended) or `Dashboard.zip` (portable).
+This repository is the public release channel. The source code is developed in a private repository.
 
 ---
 
-## EN — Setup
+## Install
 
 **Recommended: the installer** (from v0.8.4)
 
-1. Download `Dashboard-Setup-<version>.exe` from [Releases](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) and run it (**UAC**).
+1. Download `Dashboard-Setup-<version>.exe` from the [latest release](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) and run it (**UAC** prompt).
 2. It installs to `Program Files`, adds a Start menu shortcut and an uninstaller (Settings → Apps).
-3. Prerequisites handled: **WebView2** installed if missing · **PawnIO** offered via winget (checkbox) · **Npcap** detected only (licence: link to npcap.com).
-4. Update: run the newer setup (a running Dashboard is closed automatically).
+3. Prerequisites:
+   - **WebView2**: installed automatically if missing (Microsoft download).
+   - **PawnIO**: if missing, a ticked checkbox installs it with winget (`namazso.PawnIO`). Without winget, a message links to <https://pawnio.eu>. Never installed in silent mode.
+   - **Npcap**: cannot be bundled (license). Only detected; if missing, a message explains what depends on it and offers to open <https://npcap.com>.
+4. Update: run the newer setup. A running Dashboard is closed automatically.
 
 **Portable (zip)**
 
-1. Download `Dashboard.zip` from [Releases](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest).
-2. Extract, install the prerequisites below (PowerShell).
+1. Download `Dashboard.zip` from the [latest release](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest).
+2. Extract it and install the prerequisites below (PowerShell).
 3. Run `Dashboard.exe` and **accept the UAC** prompt.
 
-### Required / recommended dependencies
+## Prerequisites (portable zip)
 
-**WebView2** (usually already on Windows 11) — without it, no window:
+**WebView2** (usually already on Windows 11). Without it, no window:
 
 ```powershell
 winget install -e --id Microsoft.EdgeWebView2Runtime
 ```
 
-**PawnIO** — CPU / motherboard temps, fans, voltages. Without it: “sensors unavailable”:
+**PawnIO**: CPU / motherboard temperatures, fans, voltages. Without it, those sections show "sensors unavailable":
 
 ```powershell
 winget install -e --id namazso.PawnIO
 ```
 
-**Npcap** (not on winget) — per-connection rates on the Connections tab. Download, run, enable **WinPcap API-compatible Mode**:
+**Npcap** (not on winget): per-connection rates on the Connections tab. Download, run, and tick **WinPcap API-compatible Mode**:
 
 ```powershell
 curl.exe -L -o "$env:TEMP\npcap-1.90.exe" https://npcap.com/dist/npcap-1.90.exe
 Start-Process "$env:TEMP\npcap-1.90.exe"
 ```
 
-Without Npcap: connection list works, rates stay empty.  
-The Npcap installer is **not** bundled (license).
+Without Npcap, the connection list still works; the rates stay empty.
 
-**Admin (UAC)** — without elevation: no SATA disk temps, no SMART health, no motherboard fans. To skip the prompt: `Dashboard.exe --standard` (STANDARD badge).
+## Notes
 
-**GPU** — NVIDIA via NVML (driver `nvml.dll`), complemented by LibreHardwareMonitor. AMD and Intel via LibreHardwareMonitor (PawnIO). Missing counters are greyed out. Several GPUs: selector under the title.
+- **Admin (UAC)**: without elevation there are no SATA disk temperatures, no SMART health and no motherboard fans. To start without the prompt: `Dashboard.exe --standard` (STANDARD badge).
+- **GPU**: NVIDIA via NVML (driver `nvml.dll`), completed by LibreHardwareMonitor. AMD and Intel via LibreHardwareMonitor (PawnIO). Missing counters are greyed out. Several GPUs: selector under the title.
+- **Battery** tab: shown only on laptops (a battery must be present).
+- **Updates**: if "Check for updates" is ticked, Dashboard reads the latest release page of this repository at startup and shows a banner. Nothing is downloaded.
+- Only the optional reverse DNS lookups of the Connections tab query the system resolver.
+- K-9, HWiNFO and Afterburner are not required.
 
-K-9, HWiNFO, and Afterburner are not required.
+## Contents of the zip
 
----
-
-## Contenu / Contents
-
-- `Dashboard.exe` — application (PyInstaller)
-- `LISEZMOI.txt` — mêmes commandes hors ligne
-
-100 % local (pas de télémétrie). Seul le DNS inverse (optionnel) interroge le résolveur système.
+- `Dashboard.exe`: the application (PyInstaller)
+- `README.txt`: the same commands, offline
+- `LICENSE`, `NOTICE`: license and third-party credits
 
 This product includes GeoLite2 data created by MaxMind, available from <https://www.maxmind.com>.
+
+## License
+
+Dashboard is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): free for personal and other noncommercial use.
+See [LICENSE](LICENSE), [NOTICE](NOTICE) (required notice and third-party credits) and [TRADEMARK.md](TRADEMARK.md).
+A French translation for information only is in [LICENSE.fr.md](LICENSE.fr.md).

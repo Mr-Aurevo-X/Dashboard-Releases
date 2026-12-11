@@ -11,6 +11,8 @@ This repository is the public release channel. The source code is developed in a
 
 ---
 
+![Dashboard](docs/screenshots/ui.png)
+
 ## Install
 
 **Recommended: the installer** (from v0.8.4)

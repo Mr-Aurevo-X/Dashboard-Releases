@@ -5,12 +5,21 @@ System dashboard (CPU, GPU, RAM, fans, storage, network, connections), Void Glow
 
 **Windows 10 / 11 · 64 bits** · PolyForm Noncommercial 1.0.0 · binaire **non signé** (SmartScreen possible).
 
-Release : [Latest](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) → `Dashboard.zip`  
+Release : [Latest](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) → `Dashboard-Setup-<version>.exe` (installeur / installer, recommandé) ou / or `Dashboard.zip` (portable)  
 Sources : dépôt privé (développement uniquement).
 
 ---
 
 ## FR — Installation
+
+**Recommandé : l’installeur** (à partir de v0.8.4)
+
+1. Télécharge `Dashboard-Setup-<version>.exe` depuis [Releases](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) et lance-le (**UAC**).
+2. Il installe dans `Program Files`, crée le raccourci du menu Démarrer et un désinstalleur (Paramètres → Applications).
+3. Prérequis gérés : **WebView2** installé s’il manque · **PawnIO** proposé via winget (case cochée) · **Npcap** seulement détecté (licence : lien vers npcap.com).
+4. Mise à jour : relance le nouveau setup (Dashboard ouvert est fermé automatiquement).
+
+**Portable (zip)**
 
 1. Télécharge `Dashboard.zip` depuis [Releases](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest).
 2. Extrais le dossier, installe les prérequis ci-dessous (PowerShell).
@@ -49,6 +58,15 @@ Inutile d’installer K-9, HWiNFO ou Afterburner.
 ---
 
 ## EN — Setup
+
+**Recommended: the installer** (from v0.8.4)
+
+1. Download `Dashboard-Setup-<version>.exe` from [Releases](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest) and run it (**UAC**).
+2. It installs to `Program Files`, adds a Start menu shortcut and an uninstaller (Settings → Apps).
+3. Prerequisites handled: **WebView2** installed if missing · **PawnIO** offered via winget (checkbox) · **Npcap** detected only (licence: link to npcap.com).
+4. Update: run the newer setup (a running Dashboard is closed automatically).
+
+**Portable (zip)**
 
 1. Download `Dashboard.zip` from [Releases](https://github.com/Mr-Aurevo-X/Dashboard-Releases/releases/latest).
 2. Extract, install the prerequisites below (PowerShell).
